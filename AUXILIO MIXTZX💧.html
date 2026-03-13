@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIXTZX</title>
+<style>
+  /* Estilos generales del cuerpo para la lluvia */
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Evita barras de desplazamiento por la lluvia */
+  background-color: #000; /* Fondo negro para resaltar la lluvia roja */
+}
+
+.rain-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Permite interactuar con el panel a través de la lluvia */
+  z-index: 0; /* Coloca la lluvia detrás del panel */
+}
+
+/* Estilo de cada gota de lluvia */
+.raindrop {
+  position: absolute;
+  width: 2px;
+  height: 15px;
+  background-color: #ff0000; /* Color rojo de las gotas */
+  animation: fall linear infinite; /* Animación de caída */
+}
+
+/* Animación de caída de las gotas */
+@keyframes fall {
+  0% {
+    transform: translateY(-10px); /* Empieza fuera de la pantalla arriba */
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh); /* Termina en la parte inferior de la pantalla */
+    opacity: 0.5; /* Se vuelve un poco transparente al caer */
+  }
+}
+
+/* Estilos del panel */
+.panel {
+  position: relative;
+  z-index: 1; /* Coloca el panel encima de la lluvia */
+  background-color: #ff0000; /* Fondo rojo del panel */
+  color: #fff; /* Texto blanco para contraste */
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.7); /* Sombra roja suave */
+  max-width: 80%;
+  margin: 50px auto;
+}
+
+/* Estilos de los interruptores y botones del panel */
+.panel .toggle-switch {
+  background-color: #fff; /* Fondo blanco de los interruptores */
+}
+
+.panel .toggle-switch.active {
+  background-color: #ff4d4d; /* Color rojo claro cuando está activado */
+}
+
+.panel button {
+  background-color: #ff4d4d; /* Fondo rojo claro de los botones */
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.panel button:hover {
+  background-color: #ff1a1a; /* Fondo rojo más oscuro al pasar el cursor */
+}
+
+:root{
+  --bg:#0a0a14;
+  --panel:#ff4d4d;
+  --card:#141428;
+  --purple:#9b5cff;
+  --purple2:#caa7ff;
+  --text:#ffffff;
+  --muted:#b9a8ff;
+  --glow:0 0 25px rgba(155,92,255,.45);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:linear-gradient(180deg,#050509,#0a0a14);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto;
+  color:var(--text);
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.login{
+  width:90%;max-width:360px;
+  background:var(--panel);
+  border-radius:22px;
+  padding:22px;
+  box-shadow:var(--glow);
+  text-align:center;
+}
+.login h2{margin:0 0 16px}
+.login input{
+  width:100%;padding:14px;
+  border-radius:14px;
+  border:1.5px solid var(--purple);
+  background:#0b0b18;
+  color:#fff;
+  font-size:16px;
+  text-align:center;
+}
+.login button{
+  width:100%;margin-top:14px;
+  padding:14px;border:none;
+  border-radius:16px;
+  background:linear-gradient(90deg,var(--purple),var(--purple2));
+  color:#fff;font-weight:600;
+  box-shadow:var(--glow);
+}
+.error{margin-top:10px;font-size:14px;color:#ff4d4d;display:none}
+.panel{
+  width:92%;max-width:420px;
+  background:var(--panel);
+  border-radius:22px;
+  padding:18px;
+  display:none;
+  flex-direction:column;
+}
+.header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.logo{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--purple),var(--purple2));
+  box-shadow:var(--glow);
+}
+.title{font-size:18px;font-weight:600}
+.page{display:none}
+.page.active{display:block}
+.card{
+  background:linear-gradient(180deg,var(--card),#0e0e1b);
+  border:1.5px solid var(--purple);
+  border-radius:18px;
+  padding:14px;
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:var(--glow);
+}
+.card-left{display:flex;gap:12px}
+.icon{
+  width:36px;height:36px;border-radius:12px;
+  background:rgba(155,92,255,.2);
+  display:flex;align-items:center;justify-content:center;
+}
+.card h4{margin:0;font-size:15px}
+.card p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.switch{width:46px;height:26px;position:relative}
+.switch input{display:none}
+.slider{
+  position:absolute;inset:0;
+  background:#2a2a3a;
+  border-radius:20px;
+}
+.slider:before{
+  content:"";position:absolute;
+  width:20px;height:20px;
+  left:3px;top:3px;
+  background:#fff;border-radius:50%;
+  transition:.3s;
+}
+.switch input:checked + .slider{
+  background:linear-gradient(90deg,var(--purple),var(--purple2));
+}
+.switch input:checked + .slider:before{
+  transform:translateX(20px);
+}
+.inject-btn{
+  width:100%;padding:16px;
+  border:none;border-radius:16px;
+  font-size:16px;font-weight:600;
+  background:linear-gradient(90deg,var(--purple),var(--purple2));
+  color:#fff;box-shadow:var(--glow);
+}
+.inject-box{display:none;margin-top:14px;text-align:center}
+.progress{
+  width:100%;height:14px;
+  background:#1a1a2a;
+  border-radius:20px;overflow:hidden;
+}
+.bar{
+  width:0%;height:100%;
+  background:linear-gradient(90deg,var(--purple),var(--purple2));
+  transition:width .4s;
+}
+.inject-text{margin-top:10px;font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:10px;margin-top:12px}
+.tab{
+  flex:1;padding:12px;
+  border-radius:14px;
+  border:1.5px solid var(--purple);
+  background:#0b0b18;
+  color:#fff;font-weight:600;
+}
+.tab.active{
+  background:linear-gradient(90deg,var(--purple),var(--purple2));
+  box-shadow:var(--glow);
+}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <h2>MIXTZX</h2>
+  <input type="password" id="key" placeholder="Digite a KEY">
+  <button onclick="doLogin()">Entrar</button>
+  <div class="error" id="err">KEY inválida</div>
+</div>
+
+<div class="panel" id="panel">
+  <div class="header">
+    <div class="logo"></div>
+    <div class="title">MIXTZX</div>
+  </div>
+  
+
+
+  <div class="page active" id="funcoes">
+    <div class="rain-container"></div>
+
+    <div class="card"><div class="card-left"><div class="icon">🎯</div><div><h4>Aimbot</h4><p>Mira inteligente</p></div></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+    <div class="card"><div class="card-left"><div class="icon">🔫</div><div><h4>No Recoil</h4><p>Sim retroceso</p></div></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+    <div class="card"><div class="card-left"><div class="icon">⚡</div><div><h4>FPS Boost</h4><p>Mas fluidez</p></div></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+    <div class="card"><div class="card-left"><div class="icon">🧠</div><div><h4>Neural Aim</h4><p>Ajuste automático</p></div></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+    <div class="card"><div class="card-left"><div class="icon">🚀</div><div><h4>Auto Performance</h4><p>Desempeño máximo</p></div></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+  </div>
+
+  <div class="page" id="injecao">
+    <button class="inject-btn" onclick="inject()">Abrir Free Fire</button>
+    <div class="inject-box" id="box">
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="inject-text" id="text">Iniciando injeção...</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="openTab('funcoes',this)">Funçiones</button>
+    <button class="tab" onclick="openTab('injecao',this)">Injectar</button>
+  </div>
+</div>
+
+<script>
+function doLogin(){
+  if(key.value==="MIXTZX-2026"){
+    login.style.display="none";
+    panel.style.display="flex";
+  }else{
+    err.style.display="block";
+  }
+}
+function openTab(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+  
+
+  
+  
+  function mainHackLoop() {
+    if(!isFFBattle()) return;
+    
+    if(hacks.aimbot) autoHeadshot();
+    if(hacks.precisao) noRecoilPrecision();
+    fovHack();
+}
+  
+  
+  
+
+function fovopenTab(id,btn) {
+    if(puxadaNivel > 30 && typeof UnityEngine !== 'undefined') {
+        UnityEngine.Camera.main.fieldOfView = 90 + (puxadaNivel * 0.95);
+        UnityEngine.Time.timeScale = 1 + (puxadaNivel * 0.0005);
+    }
+}
+
+ 
+  
+
+function headshotopeTab(id,btn) {
+    const enemy = scanEnemies();
+    if(enemy && hacks.aimbot) {
+        ffh4xAim(enemy.x, enemy.y);
+        setTimeout(()=>gestureTap(), 45);
+    }
+}
+  
+ // NO RECOIL + PRECISÃO
+function noRecoilopeTab(id,btn) {
+    if(hacks.precisao) {
+        gestureSwipe(540, 1205, 540, 1190, 8);
+        
+        if(!window.ffShootHook) {
+            const old = window.shoot;
+            window.shoot = (t) => {
+                if(t) t.y -= 300;
+                return old ? old(t) : true;
+            };
+            window.ffShootHook = true;
+        }
+    }
+}
+  
+  
+  
+  const FF_CONFIG = {
+    CROSSHAIR: {x:540, y:1200},
+    SHOOT: {x:960, y:1794},
+    HEAD_OFFSET: -80,
+    SMOOTH: 0.22,
+    LOOP_FPS: 8 // 125fps
+};
+
+let hacks = {aimbot:true, precisao:true};
+let puxadaNivel = 50;
+  
+  
+    //INJECT FF
+
+  
+  
+  
+  
+function inject(){
+  box.style.display="block";
+  const steps=[
+    "Injetando Aimbot...",
+    "Injetando No Recoil...",
+    "Otimizando FPS...",
+    "Ativando Neural Aim...",
+    "Aplicando Auto Performance...",
+    "Injetando todas as funções..."
+  ];
+  let i=0;
+  const it=setInterval(()=>{
+    bar.style.width=((i+1)/steps.length*100)+"%";
+    text.textContent=steps[i];
+    i++;
+    if(i>=steps.length){
+      clearInterval(it);
+      setTimeout(()=>location.href="freefire://",700);
+    }
+  },650);
+}
+  
+  
+ 
+</script>
+
+</script>
+
+</body>
+</html>
+
